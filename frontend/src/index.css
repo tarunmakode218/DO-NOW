@@ -1,0 +1,279 @@
+/* src/index.css */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f7fa;
+  cursor: none;
+}
+
+.container {
+  max-width: 500px;
+  margin: 80px auto;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  background-color: hsl(211, 89%, 55%);
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #bdc4cb;
+}
+
+p {
+  margin-top: 15px;
+  text-align: center;
+}
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+
+.signup-btn:hover {
+  box-shadow: 0 0 30px hwb(180 78% 21%), 0 0 60px #b5c7ca, 0 0 90px #ccdade;
+  transform: scale(1.08);
+  
+
+}
+.login-btn:hover {
+  box-shadow: 0 0 30px #cc00ff, 0 0 60px #9900cc, 0 0 90px #7700aa;
+  transform: scale(1.08);
+}
+
+
+.hover-effect:hover {
+  background: linear-gradient(to right, #ff4b2b, #ff416c);
+  box-shadow: 0 0 20px #ff4b2b, 0 0 40px #ff416c;
+  transform: scale(1.08);
+  transition: all 0.3s ease-in-out;
+}
+
+.glowing-border-wrapper {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.glowing-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00f7ff, #cc00ff, #00ff88, #ffcc00);
+  background-size: 300% 300%;
+  animation: border-glow 6s linear infinite;
+  z-index: 1;
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: destination-out;
+  padding: 2px;
+  pointer-events: none;
+}
+
+@keyframes border-glow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.glowing-screen-border {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow:
+    0 0 10px 10px #00f7ff inset,
+    0 0 10px 10px #00f7ff;
+  animation: screenGlow 4s infinite ease-in-out;
+}
+
+@keyframes screenGlow {
+  0% {
+    box-shadow:
+      0 0 8px 5px #00c0ff inset,
+      0 0 8px 5px #00c0ff;
+  }
+  50% {
+    box-shadow:
+      0 0 30px 15px #00f7ff inset,
+      0 0 30px 15px #00f7ff;
+  }
+  100% {
+    box-shadow:
+      0 0 10px 5px #00c0ff inset,
+      0 0 10px 5px #00c0ff;
+  }
+}
+
+/* index.css ya App.css me */
+.dropdown-animate {
+  animation: fadeInDrop 0.3s ease-in-out;
+}
+
+@keyframes fadeInDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+.glow-wrapper {
+  position: relative;
+  animation: glowBorder 3s linear infinite;
+  border-radius: 16px;
+}
+
+@keyframes glowBorder {
+  0% { box-shadow: 0 0 10px #00f7ff; }
+  50% { box-shadow: 0 0 20px #00f7ff, 0 0 40px #00e0ff; }
+  100% { box-shadow: 0 0 10px #00f7ff; }
+}
+
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05); /* transparent water look */
+  border: 2px solid rgba(18, 19, 19, 0.8); /* neon water border */
+  box-shadow: 0 0 10px rgba(0, 247, 255, 0.7), 
+              inset 0 0 8px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px); /* glass effect */
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.15s ease, height 0.15s ease, transform 0.05s linear;
+}
+
+.custom-cursor.hovered {
+  width: 30px;
+  height: 30px;
+  background-color: black;   /* Change color on hover */
+  box-shadow: 0 0 8px black, 0 0 20px black;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(186, 197, 198, 0.35); /* soft water glow */
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: rippleEffect 0.8s ease-out forwards;
+  z-index: 10; /* Above background image but below content */
+}
+
+@keyframes rippleEffect {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 0.7;
+  }
+  100% {
+    width: 150px;
+    height: 150px;
+    opacity: 0;
+  }
+}
+:root {
+  --x: 0;
+  --y: 0;
+  --xp: 0;
+  --yp: 0;
+  --hue: calc(0 + (var(--xp) * 500));
+  --bg: hsl(0 0% 10%);
+  --size: 100px;
+  --glow: radial-gradient(50% 50% at center,
+      hsl(var(--hue) 80% 85%),
+      hsl(var(--hue) 80% 70%),
+      transparent) calc((var(--x) * 1px) - (var(--size) * 0.5))
+      calc((var(--y) * 1px) - (var(--size) * 0.5))
+      / var(--size) var(--size) no-repeat fixed;
+}
+
+.hover-effect {
+  position: relative;
+  padding: 8px 12px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hover-effect:hover {
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--glow),
+    linear-gradient(black, black) border-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.register-btn:hover {
+  background-color: #00ffff;
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #0ff, 0 0 25px #0ff;
+}
